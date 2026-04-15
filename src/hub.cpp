@@ -1,19 +1,25 @@
-#include "../include/Hub.hpp"
+#include "Hub.hpp"
 #include <iostream>
 
-void Hub::addSensor(TemperatureSensor* newSensor) {
-    if (newSensor != nullptr) { 
-        sensors.push_back(newSensor); 
+void Hub::addSensor(Sensor* s) {
+    if (s != nullptr) {
+        sensors.push_back(s);
     }
 }
 
 void Hub::generateReport() {
-    std::cout << "\n--- SMART CITY REPORT v0.4 ---" << std::endl;
-
-    for (TemperatureSensor* s : sensors) {
+    std::cout << "\n--- SMART CITY REPORT v0.6 ---" << std::endl;
+    for (Sensor* s : sensors) {
         if (s != nullptr) {
-            std::cout << "ID: " << s->getID() 
-                      << " | Temp: " << s->getTemperature() << " C" << std::endl;
+            s->printData(); 
         }
     }
+}
+
+Hub::~Hub() {
+    for (Sensor* s : sensors) {
+        delete s; 
+    }
+    sensors.clear();
+    std::cout << "Hub: Память очищена." << std::endl;
 }

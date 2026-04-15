@@ -2,7 +2,7 @@
 #include <iostream>
 #include "Temperature.hpp"
 
-TemperatureSensor::TemperatureSensor(std::string sensorID, float initialTemp) :
+TemperatureSensor::TemperatureSensor(std::string sensorID, float initialTemp)
     id (sensorID),
     temperature(initialTemp) {
     

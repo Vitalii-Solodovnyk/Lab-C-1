@@ -1,16 +1,17 @@
-#pragma once 
-#include <string>
+#include "TemperatureSensor.hpp"
+#include <iostream>
 
-class TemperatureSensor {
-private:
-    float temperature = 0.0; 
+void TemperatureSensor::setTemperature(float newTemp) {
+    if (newTemp >= -273.15f) { 
+        temperature = newTemp;
+    } else {
+        std::cerr << "Error: Low temperature!" << std::endl;
+    }
+}
 
-public:
-    int id; 
-
-    void setTemperature(float newTemp);
-    void setTemperature(float newTemp, std::string reason);
-    
-
-    float getTemperature(); 
-};
+void TemperatureSensor::setTemperature(float newTemp, std::string reason) {
+    if (newTemp >= -273.15f) { 
+        temperature = newTemp;
+        std::cout << "[Sensor " << id << "] Change reason: " << reason << std::endl; 
+    }
+}

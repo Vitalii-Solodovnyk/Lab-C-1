@@ -1,19 +1,16 @@
-#include <iostream>
-#include "../include/Temperature.hpp"
-#include "../include/Hub.hpp"
+#include "Hub.hpp"
+#include "TemperatureSensor.hpp"
+#include "HumiditySensor.hpp"
 
-int main_old() {
+int main() {
     Hub cityHub;
 
-    TemperatureSensor s1("Park-01", 22.0);
-    TemperatureSensor s2("Street-05", 15.5);
 
+    cityHub.addSensor(new TemperatureSensor("TEMP-01", "Central Park", 22.5f));
+    cityHub.addSensor(new TemperatureSensor("TEMP-02", "Main Street", 18.0f));
+    
 
-    s1.setTemperature(25.0, "Manual Calibration");
-
- 
-    cityHub.addSensor(&s1);
-    cityHub.addSensor(&s2);
+    cityHub.addSensor(new HumiditySensor("HUM-01", "Riverside", 60.5f));
 
     cityHub.generateReport();
 
